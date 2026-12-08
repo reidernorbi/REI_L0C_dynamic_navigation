@@ -31,6 +31,9 @@ set(ament_dependencies
 add_executable(dynamic_nav_node src/dynamic_nav_node.cpp)
 ament_target_dependencies(dynamic_nav_node ${ament_dependencies})
 
+add_executable(obstacle_mover_node src/obstacle_mover_node.cpp)
+ament_target_dependencies(obstacle_mover_node ${ament_dependencies})
+
 install(DIRECTORY
   launch
   worlds
@@ -41,6 +44,7 @@ install(DIRECTORY
 
 install(TARGETS
   dynamic_nav_node
+  obstacle_mover_node
   DESTINATION lib/${PROJECT_NAME}
 )
 
