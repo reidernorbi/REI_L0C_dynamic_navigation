@@ -15,21 +15,21 @@ A projekt két saját fejlesztésű C++ csomópontra (`obstacle_mover_node`, `dy
 
 ```mermaid
 graph TD
-    subgraph Gazebo Szimuláció
-        W[dynamic_obstacles.world] --> LIDAR[/scan LaserScan]
-        W --> ODOM[/odom Odometria]
-        OBS[obstacle_mover_node<br/>C++ Twist Publisher] -->|/obstacle_1..3/cmd_vel| W
+    subgraph Gazebo["Gazebo Szimuláció"]
+        W["dynamic_obstacles.world"] --> LIDAR["/scan LaserScan"]
+        W --> ODOM["/odom Odometria"]
+        OBS["obstacle_mover_node<br/>C++ Twist Publisher"] -->|"/obstacle_1..3/cmd_vel"| W
     end
 
-    subgraph Nav2 Stack
-        MAP[map_server & AMCL<br/>arena_map.yaml] --> TF[TF2: map -> odom -> base_link]
-        LIDAR --> CM[Local & Global Costmap<br/>10 Hz raytrace clearing]
-        CM --> PLAN[Navfn A* & DWB Local Planner]
-        PLAN -->|/cmd_vel| W
+    subgraph Nav2["Nav2 Stack"]
+        MAP["map_server & AMCL<br/>arena_map.yaml"] --> TF["TF2: map -> odom -> base_link"]
+        LIDAR --> CM["Local & Global Costmap<br/>10 Hz raytrace clearing"]
+        CM --> PLAN["Navfn A* & DWB Local Planner"]
+        PLAN -->|"/cmd_vel"| W
     end
 
-    subgraph Vezérlő Logika
-        NAV_CLIENT[dynamic_nav_node<br/>C++ Action Client] <-->|/navigate_to_pose| PLAN
+    subgraph Control["Vezérlő Logika"]
+        NAV_CLIENT["dynamic_nav_node<br/>C++ Action Client"] <-->|"/navigate_to_pose"| PLAN
     end
 ```
 
