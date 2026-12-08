@@ -39,6 +39,7 @@ install(DIRECTORY
   worlds
   config
   models
+  maps
   DESTINATION share/${PROJECT_NAME}
 )
 
